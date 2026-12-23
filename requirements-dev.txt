@@ -1,0 +1,6 @@
+-r requirements.txt
+chromadb==1.5.9
+dbt-bigquery==1.12.5
+google-cloud-bigquery==3.47.2
+pytest==9.2.0
+sqlglot==30.41.0
