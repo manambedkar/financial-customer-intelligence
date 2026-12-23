@@ -2,6 +2,8 @@
 
 ![CI](https://github.com/manambedkar/financial-customer-intelligence/actions/workflows/ci.yml/badge.svg)
 
+**[Try the live app]([https://YOUR-NEW-LINK.streamlit.app](https://financial-customer-intelligence-manasi.streamlit.app)**
+
 Upload a CSV of transactions and find out who your customers are, who is about to leave, and what that would cost. Then ask questions in plain English.
 
 It is free to run, needs no API key, and works on any file with a customer, a date and an amount. The demo opens with 12,719 made-up customers and 665,542 transactions.
