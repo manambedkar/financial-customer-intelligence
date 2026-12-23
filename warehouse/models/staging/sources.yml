@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: raw
+    schema: "{{ 'raw' if target.type == 'duckdb' else target.schema }}"
+    tables:
+      - name: transactions
+        identifier: "{{ 'transactions' if target.type == 'duckdb' else 'raw_transactions' }}"
+      - name: customers
+        identifier: "{{ 'customers' if target.type == 'duckdb' else 'raw_customers' }}"

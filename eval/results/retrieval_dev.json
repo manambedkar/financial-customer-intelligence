@@ -1,0 +1,23 @@
+{
+  "split": "dev",
+  "questions": 25,
+  "k": 10,
+  "methods": {
+    "Keyword (TF-IDF)": {
+      "precision": 0.20400000000000001,
+      "mrr": 0.348,
+      "ndcg": 0.21633731021428887
+    },
+    "Vector only (FAISS)": {
+      "precision": 0.336,
+      "mrr": 0.39266666666666666,
+      "ndcg": 0.32716979688383957
+    },
+    "Filters + vector (this app)": {
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  "exact_match": 1.0
+}

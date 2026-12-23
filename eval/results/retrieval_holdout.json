@@ -1,0 +1,23 @@
+{
+  "split": "holdout",
+  "questions": 25,
+  "k": 10,
+  "methods": {
+    "Keyword (TF-IDF)": {
+      "precision": 0.14400000000000002,
+      "mrr": 0.27204761904761904,
+      "ndcg": 0.15177179451133896
+    },
+    "Vector only (FAISS)": {
+      "precision": 0.256,
+      "mrr": 0.3407142857142857,
+      "ndcg": 0.249564029246321
+    },
+    "Filters + vector (this app)": {
+      "precision": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  "exact_match": 1.0
+}

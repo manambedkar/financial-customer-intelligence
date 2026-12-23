@@ -1,0 +1,22 @@
+version: 2
+models:
+  - name: dim_customer
+    columns:
+      - {name: customer_id, tests: [unique, not_null]}
+  - name: dim_category
+    columns:
+      - {name: category_key, tests: [unique, not_null]}
+  - name: fct_transactions
+    columns:
+      - {name: transaction_id, tests: [unique, not_null]}
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_customer'), field: customer_id}}
+      - {name: txn_date, tests: [not_null]}
+  - name: customer_snapshots
+    columns:
+      - {name: customer_id, tests: [not_null]}
+      - name: periods_ago
+        tests:
+          - accepted_values: {arguments: {values: [0, 1, 2], quote: false}}

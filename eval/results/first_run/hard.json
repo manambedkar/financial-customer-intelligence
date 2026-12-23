@@ -1,0 +1,23 @@
+{
+  "split": "hard",
+  "questions": 25,
+  "k": 10,
+  "methods": {
+    "Keyword (TF-IDF)": {
+      "precision": 0.136,
+      "mrr": 0.23444444444444443,
+      "ndcg": 0.1367838464629786
+    },
+    "Vector only (FAISS)": {
+      "precision": 0.228,
+      "mrr": 0.36200000000000004,
+      "ndcg": 0.23543775658776858
+    },
+    "Filters + vector (this app)": {
+      "precision": 0.344,
+      "mrr": 0.43200000000000005,
+      "ndcg": 0.34725463529658845
+    }
+  },
+  "exact_match": 0.12
+}

@@ -1,0 +1,16 @@
+name: customer_intelligence
+version: "1.0"
+config-version: 2
+profile: customer_intelligence
+model-paths: [models]
+macro-paths: [macros]
+test-paths: [tests]
+flags:
+  send_anonymous_usage_stats: false
+vars:
+  # Days without a purchase that count as "gone". The app sets this from the length of the data.
+  horizon_days: 60
+models:
+  customer_intelligence:
+    staging: {+materialized: view}
+    marts: {+materialized: table}

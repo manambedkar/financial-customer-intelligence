@@ -1,0 +1,33 @@
+{
+  "transactions": 665542,
+  "customers": 12719,
+  "horizon_days": 60,
+  "first_date": "2025-06-09",
+  "last_date": "2026-11-30",
+  "segments": {
+    "k": 7,
+    "n_features": 19,
+    "silhouette_by_k": {
+      "4": 0.13548409805122538,
+      "5": 0.1457092883317063,
+      "6": 0.1499245175365683,
+      "7": 0.15316205332695715
+    },
+    "stability_ari": 0.9335635516230456
+  },
+  "churn": {
+    "scored": true,
+    "horizon_days": 60,
+    "train_customers": 9312,
+    "test_customers": 9462,
+    "base_rate": 0.045233565842316636,
+    "auc": 0.8533584961485065,
+    "auc_gradient_boosting": 0.8493996718523377,
+    "auc_recency_only": 0.8249095059370726,
+    "top_decile_churn_rate": 0.25158562367864695,
+    "top_decile_share_of_churners": 0.5560747663551402,
+    "mean_predicted": 0.044326063376302766,
+    "high_threshold": 0.09577074677745818,
+    "medium_threshold": 0.04788537338872909
+  }
+}

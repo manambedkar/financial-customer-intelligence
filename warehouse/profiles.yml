@@ -1,0 +1,14 @@
+customer_intelligence:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', 'warehouse.duckdb') }}"
+      schema: main
+      threads: 2
+    bigquery:   # free sandbox, no card needed. See docs/bigquery.md
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT', 'your-project-id') }}"
+      dataset: customer_intelligence
+      threads: 4

@@ -1,0 +1,431 @@
+{
+ "note": "All sets were written by the author of the parser, so none is independent. 'dev' was used to build it. 'holdout' was written before the parser and scored once it was finished. 'hard' was then written to break it, scored once, and its failures fixed. 'final' was written after those fixes and scored once; its failures were left in place, which makes it the fairest estimate. Glossary: young = under 30, older/senior = 60+, high spender or high income = top quarter, low income = bottom quarter, good credit = 700+, poor credit = under 600, loyal = top quarter by tenure, new = 90 days or less.",
+ "dev": [
+  {
+   "q": "Which customers are at high risk of leaving?",
+   "where": "risk_band = 'High'"
+  },
+  {
+   "q": "Show me travel customers over 50",
+   "where": "top_category = 'travel' and age > 50"
+  },
+  {
+   "q": "Customers with income above 120k and credit score below 600",
+   "where": "income > 120000 and credit_score < 600"
+  },
+  {
+   "q": "Young customers who mostly buy electronics",
+   "where": "age < 30 and top_category = 'electronics'"
+  },
+  {
+   "q": "People in Chicago who are likely to churn",
+   "where": "city = 'Chicago' and risk_band = 'High'"
+  },
+  {
+   "q": "Which customers haven't bought anything in the last 90 days?",
+   "where": "recency_days > 90"
+  },
+  {
+   "q": "Big spenders at risk of churning",
+   "where": "total_spend >= q75_total_spend and risk_band = 'High'"
+  },
+  {
+   "q": "Customers between 30 and 40 with good credit",
+   "where": "age between 30 and 40 and credit_score >= 700"
+  },
+  {
+   "q": "Who shops mostly online?",
+   "where": "online_share > 0.5"
+  },
+  {
+   "q": "Restaurant lovers in New York",
+   "where": "top_category = 'restaurants' and city = 'New York'"
+  },
+  {
+   "q": "Customers whose spending dropped by more than 50%",
+   "where": "spend_change < -0.5"
+  },
+  {
+   "q": "Seniors who spend the most on health",
+   "where": "age >= 60 and top_category = 'health'"
+  },
+  {
+   "q": "Customers who spent more than $10,000 in total",
+   "where": "total_spend > 10000"
+  },
+  {
+   "q": "Frequent flyers with a high income",
+   "where": "top_category = 'travel' and income >= q75_income"
+  },
+  {
+   "q": "Low risk customers in Seattle",
+   "where": "city = 'Seattle' and risk_band = 'Low'"
+  },
+  {
+   "q": "Lapsed customers who used to be big spenders",
+   "where": "risk_band = 'Lapsed' and total_spend >= q75_total_spend"
+  },
+  {
+   "q": "Customers under 25 with a credit score over 750",
+   "where": "age < 25 and credit_score > 750"
+  },
+  {
+   "q": "Grocery shoppers earning less than $40,000",
+   "where": "top_category = 'groceries' and income < 40000"
+  },
+  {
+   "q": "Customers with an average purchase above $200",
+   "where": "avg_ticket > 200"
+  },
+  {
+   "q": "Long-standing customers at medium risk",
+   "where": "tenure_days >= q75_tenure_days and risk_band = 'Medium'"
+  },
+  {
+   "q": "Which Boston customers spend mostly on entertainment?",
+   "where": "city = 'Boston' and top_category = 'entertainment'"
+  },
+  {
+   "q": "Customers with more than 100 transactions",
+   "where": "txn_count > 100"
+  },
+  {
+   "q": "People who buy a lot of gadgets and are about to leave",
+   "where": "top_category = 'electronics' and risk_band = 'High'"
+  },
+  {
+   "q": "Customers with poor credit who are high risk",
+   "where": "credit_score < 600 and risk_band = 'High'"
+  },
+  {
+   "q": "Austin customers aged 60 or older",
+   "where": "city = 'Austin' and age >= 60"
+  }
+ ],
+ "holdout": [
+  {
+   "q": "Who is most likely to stop using us?",
+   "where": "risk_band = 'High'"
+  },
+  {
+   "q": "Foodies who eat out all the time and live in Chicago",
+   "where": "top_category = 'restaurants' and city = 'Chicago'"
+  },
+  {
+   "q": "Find me people making at least 100k who are in danger of churning",
+   "where": "income >= 100000 and risk_band = 'High'"
+  },
+  {
+   "q": "Customers in their 20s that like travelling",
+   "where": "age between 20 and 29 and top_category = 'travel'"
+  },
+  {
+   "q": "Anyone from Denver with a credit score of 720 or more",
+   "where": "city = 'Denver' and credit_score >= 720"
+  },
+  {
+   "q": "Which clients have gone quiet for over two months?",
+   "where": "recency_days > 60"
+  },
+  {
+   "q": "Healthy credit, low churn risk, based in Austin",
+   "where": "credit_score >= 700 and risk_band = 'Low' and city = 'Austin'"
+  },
+  {
+   "q": "Shoppers who rarely buy online",
+   "where": "online_share < 0.25"
+  },
+  {
+   "q": "Retirees over 65 whose main category is groceries",
+   "where": "age > 65 and top_category = 'groceries'"
+  },
+  {
+   "q": "Accounts with fewer than 10 purchases",
+   "where": "txn_count < 10"
+  },
+  {
+   "q": "Customers not in New York who spend mostly on electronics",
+   "where": "city <> 'New York' and top_category = 'electronics'"
+  },
+  {
+   "q": "Top spenders under 35",
+   "where": "total_spend >= q75_total_spend and age < 35"
+  },
+  {
+   "q": "Seattle or Boston customers at high risk",
+   "where": "city in ('Seattle', 'Boston') and risk_band = 'High'"
+  },
+  {
+   "q": "Whose spending has fallen by at least 30 percent?",
+   "where": "spend_change <= -0.3"
+  },
+  {
+   "q": "Customers earning 50k to 70k with bad credit",
+   "where": "income between 50000 and 70000 and credit_score < 600"
+  },
+  {
+   "q": "Movie and concert fans in San Francisco",
+   "where": "top_category = 'entertainment' and city = 'San Francisco'"
+  },
+  {
+   "q": "Clients who have been with us a long time and are at high risk",
+   "where": "tenure_days >= q75_tenure_days and risk_band = 'High'"
+  },
+  {
+   "q": "People spending over 5k in total whose top category is health",
+   "where": "total_spend > 5000 and top_category = 'health'"
+  },
+  {
+   "q": "Customers whose spending is growing by more than 50%",
+   "where": "spend_change > 0.5"
+  },
+  {
+   "q": "Which drivers buy the most fuel and have income below 45,000?",
+   "where": "top_category = 'fuel' and income < 45000"
+  },
+  {
+   "q": "Customers with average transaction under $30",
+   "where": "avg_ticket < 30"
+  },
+  {
+   "q": "Home improvement shoppers older than 45",
+   "where": "top_category = 'home' and age > 45"
+  },
+  {
+   "q": "Lost customers from Atlanta",
+   "where": "risk_band = 'Lapsed' and city = 'Atlanta'"
+  },
+  {
+   "q": "Middle-aged customers, 40-55, with medium churn risk",
+   "where": "age between 40 and 55 and risk_band = 'Medium'"
+  },
+  {
+   "q": "Wealthy customers in New York who we might lose",
+   "where": "income >= q75_income and city = 'New York' and risk_band = 'High'"
+  }
+ ],
+ "hard": [
+  {
+   "q": "whos about to bail on us in chicago",
+   "where": "risk_band = 'High' and city = 'Chicago'"
+  },
+  {
+   "q": "custmers with crdit score over 780",
+   "where": "credit_score > 780"
+  },
+  {
+   "q": "Folks pulling in six figures who haven't shopped since at least 3 months",
+   "where": "income >= 100000 and recency_days >= 90"
+  },
+  {
+   "q": "Everyone except grocery shoppers in Denver",
+   "where": "top_category <> 'groceries' and city = 'Denver'"
+  },
+  {
+   "q": "jet setters with deep pockets",
+   "where": "top_category = 'travel' and income >= q75_income"
+  },
+  {
+   "q": "Under-30s who are into gadgets",
+   "where": "age < 30 and top_category = 'electronics'"
+  },
+  {
+   "q": "Clients whose spend halved or worse",
+   "where": "spend_change <= -0.5"
+  },
+  {
+   "q": "Bostonians with excellent credit",
+   "where": "city = 'Boston' and credit_score >= 700"
+  },
+  {
+   "q": "NYC customers over 60",
+   "where": "city = 'New York' and age > 60"
+  },
+  {
+   "q": "customers with a FICO in the 700s",
+   "where": "credit_score between 700 and 799"
+  },
+  {
+   "q": "who bought something this week",
+   "where": "recency_days <= 7"
+  },
+  {
+   "q": "Customers who never shop online",
+   "where": "online_share = 0"
+  },
+  {
+   "q": "Gym goers and pharmacy regulars older than 50",
+   "where": "top_category = 'health' and age > 50"
+  },
+  {
+   "q": "Teenagers",
+   "where": "age between 13 and 19"
+  },
+  {
+   "q": "High earners who aren't at risk",
+   "where": "income >= q75_income and risk_band = 'Low'"
+  },
+  {
+   "q": "customers who spent between 2 and 3 thousand dollars overall",
+   "where": "total_spend between 2000 and 3000"
+  },
+  {
+   "q": "People in Seattle or Denver who eat out a lot and are under forty",
+   "where": "city in ('Seattle','Denver') and top_category = 'restaurants' and age < 40"
+  },
+  {
+   "q": "lapsed customers with an income north of 150k",
+   "where": "risk_band = 'Lapsed' and income > 150000"
+  },
+  {
+   "q": "Customers who joined in the last 6 months",
+   "where": "tenure_days <= 180"
+  },
+  {
+   "q": "Small basket shoppers, typically under $25 a purchase",
+   "where": "avg_ticket < 25"
+  },
+  {
+   "q": "Medium or high churn risk customers in Atlanta",
+   "where": "risk_band in ('Medium','High') and city = 'Atlanta'"
+  },
+  {
+   "q": "people whose biggest category is gas",
+   "where": "top_category = 'fuel'"
+  },
+  {
+   "q": "Customers with two hundred or more transactions",
+   "where": "txn_count >= 200"
+  },
+  {
+   "q": "Subprime borrowers (score under 580) who spend heavily",
+   "where": "credit_score < 580 and total_spend >= q75_total_spend"
+  },
+  {
+   "q": "Homebodies decorating their place in San Francisco",
+   "where": "top_category = 'home' and city = 'San Francisco'"
+  }
+ ],
+ "final": [
+  {
+   "q": "Give me the San Francisco customers with income over 150k",
+   "where": "city='San Francisco' and income>150000"
+  },
+  {
+   "q": "Which high value customers have stopped buying?",
+   "where": "total_spend>=q75_total_spend and risk_band='Lapsed'"
+  },
+  {
+   "q": "People between 45 and 60 in Chicago with credit above 700",
+   "where": "age between 45 and 60 and city='Chicago' and credit_score>700"
+  },
+  {
+   "q": "I want to win back restaurant customers we lost",
+   "where": "top_category='restaurants' and risk_band='Lapsed'"
+  },
+  {
+   "q": "low income customers with a lot of transactions, say 80+",
+   "where": "income<=q25_income and txn_count>=80"
+  },
+  {
+   "q": "Customers who spend less than $500 total",
+   "where": "total_spend<500"
+  },
+  {
+   "q": "which travel customers are at medium risk in Boston",
+   "where": "top_category='travel' and risk_band='Medium' and city='Boston'"
+  },
+  {
+   "q": "anyone whose last purchase was more than 6 weeks ago but isn't lapsed",
+   "where": "recency_days>42 and risk_band<>'Lapsed'"
+  },
+  {
+   "q": "Customers over 70",
+   "where": "age>70"
+  },
+  {
+   "q": "Credit score 550 to 600, earning under 50k",
+   "where": "credit_score between 550 and 600 and income<50000"
+  },
+  {
+   "q": "Electronics buyers who shop in store",
+   "where": "top_category='electronics' and online_share<0.25"
+  },
+  {
+   "q": "Loyal customers in Seattle with good credit",
+   "where": "tenure_days>=q75_tenure_days and city='Seattle' and credit_score>=700"
+  },
+  {
+   "q": "Spending up at least 20% lately, based in Austin",
+   "where": "spend_change>=0.2 and city='Austin'"
+  },
+  {
+   "q": "Customers with 5 or fewer orders",
+   "where": "txn_count<=5"
+  },
+  {
+   "q": "Who are our wealthiest clients under 40?",
+   "where": "income>=q75_income and age<40"
+  },
+  {
+   "q": "not from Chicago, high risk, income more than 90,000",
+   "where": "city<>'Chicago' and risk_band='High' and income>90000"
+  },
+  {
+   "q": "Clients that mostly spend on home stuff and shop online",
+   "where": "top_category='home' and online_share>0.5"
+  },
+  {
+   "q": "customers with an average order between $50 and $75",
+   "where": "avg_ticket between 50 and 75"
+  },
+  {
+   "q": "thirty-somethings who love concerts",
+   "where": "age between 30 and 39 and top_category='entertainment'"
+  },
+  {
+   "q": "Risky customers with bad credit in New York",
+   "where": "risk_band='High' and credit_score<600 and city='New York'"
+  },
+  {
+   "q": "Customers who only shop online",
+   "where": "online_share=1"
+  },
+  {
+   "q": "New customers from the past 3 months",
+   "where": "tenure_days<=90"
+  },
+  {
+   "q": "Which customers might we lose that spend over $8k?",
+   "where": "risk_band='High' and total_spend>8000"
+  },
+  {
+   "q": "grocery or health shoppers in Atlanta over 55",
+   "where": "top_category in ('groceries','health') and city='Atlanta' and age>55"
+  },
+  {
+   "q": "Active customers in Denver earning above 120000",
+   "where": "risk_band<>'Lapsed' and city='Denver' and income>120000"
+  },
+  {
+   "q": "customers with declining spend and high income",
+   "where": "spend_change < -0.25 and income>=q75_income"
+  },
+  {
+   "q": "Customers who haven't purchased in a year",
+   "where": "recency_days>=365"
+  },
+  {
+   "q": "Older customers who are drifting away",
+   "where": "age>=60 and risk_band='High'"
+  },
+  {
+   "q": "Customers with a credit rating worse than 580",
+   "where": "credit_score<580"
+  },
+  {
+   "q": "Commuters who mostly pay for gas, income 60k or more",
+   "where": "top_category='fuel' and income>=60000"
+  }
+ ]
+}
