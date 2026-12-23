@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.pytest_cache/
+*.duckdb
+*.duckdb.wal
+warehouse/target/
+warehouse/logs/
+warehouse/.user.yml
+logs/
+.streamlit/secrets.toml
+.DS_Store
